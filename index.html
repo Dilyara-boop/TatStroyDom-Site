@@ -4067,28 +4067,85 @@ window.tsdSendRequest=async function(form,payload){
 })();
 </script>
 
+
 <style>
-#dilyara-widget{position:fixed;right:20px;bottom:20px;z-index:99999;font-family:Arial,sans-serif;color:#263746}
-#dilyara-open{border:0;border-radius:50px;background:#168fc0;color:#fff;padding:15px 21px;font-size:15px;font-weight:600;box-shadow:0 4px 18px #0003;cursor:pointer}
-#dilyara-panel{position:absolute;right:0;bottom:65px;width:340px;max-width:calc(100vw - 32px);height:440px;max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 5px 28px #0003;display:none;overflow:hidden;border:1px solid #dce8ee}
+#dilyara-widget{
+  position:fixed;right:22px;bottom:22px;z-index:99999;
+  font-family:Arial,sans-serif;color:#294252;
+}
+#dilyara-open{
+  display:flex;align-items:center;gap:11px;
+  border:1px solid #d5e9f2;border-radius:50px;
+  background:linear-gradient(135deg,#fff,#eaf7fc);
+  color:#28546b;padding:8px 19px 8px 8px;
+  font-size:14px;font-weight:600;
+  box-shadow:0 5px 22px #315c7025;cursor:pointer;
+}
+#dilyara-open img{
+  width:46px;height:46px;border-radius:50%;
+  object-fit:cover;border:2px solid white;
+}
+#dilyara-panel{
+  position:absolute;right:0;bottom:72px;
+  width:360px;max-width:calc(100vw - 32px);
+  height:470px;max-height:70vh;
+  background:#fff;border-radius:20px;
+  box-shadow:0 8px 35px #315c7030;
+  display:none;overflow:hidden;
+  border:1px solid #dcebf1;
+}
 #dilyara-panel.open{display:flex;flex-direction:column}
-#dilyara-head{background:#168fc0;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
-#dilyara-head button{background:none;border:0;color:#fff;font-size:23px;cursor:pointer}
-#dilyara-messages{padding:14px;overflow-y:auto;flex:1;background:#f7fafc}
-.dilyara-msg{padding:10px 12px;margin:0 0 10px;border-radius:12px;max-width:88%;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.dilyara-bot{background:#e8f3f8;margin-right:auto}
-.dilyara-user{background:#d9effa;margin-left:auto}
-#dilyara-form{display:flex;gap:7px;padding:10px;border-top:1px solid #e4edf1}
-#dilyara-input{min-width:0;flex:1;border:1px solid #cbd9df;border-radius:20px;padding:10px 13px;font-size:14px}
-#dilyara-form button{border:0;border-radius:20px;background:#168fc0;color:white;padding:0 16px;cursor:pointer}
+#dilyara-head{
+  background:linear-gradient(120deg,#e8f6fc,#d8eff8);
+  padding:15px;display:flex;align-items:center;gap:12px;
+}
+#dilyara-head img{
+  width:48px;height:48px;border-radius:50%;
+  object-fit:cover;border:2px solid white;
+}
+#dilyara-head strong{font-size:16px;color:#28546b}
+#dilyara-head small{font-size:12px;color:#648797}
+#dilyara-head button{
+  margin-left:auto;background:none;border:0;
+  color:#426b7d;font-size:25px;cursor:pointer;
+}
+#dilyara-messages{
+  padding:16px;overflow-y:auto;flex:1;background:#fbfdfe;
+}
+.dilyara-msg{
+  padding:11px 14px;margin:0 0 11px;
+  border-radius:15px;max-width:88%;
+  font-size:14px;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.dilyara-bot{background:#edf6fa;margin-right:auto}
+.dilyara-user{background:#dceff8;margin-left:auto}
+#dilyara-form{
+  display:flex;gap:8px;padding:12px;
+  border-top:1px solid #e6eff3;background:white;
+}
+#dilyara-input{
+  min-width:0;flex:1;border:1px solid #d7e6ec;
+  border-radius:22px;padding:11px 14px;font-size:14px;
+  outline:none;
+}
+#dilyara-input:focus{border-color:#80bfd8}
+#dilyara-form button{
+  width:42px;border:0;border-radius:50%;
+  background:#278eb8;color:white;font-size:18px;cursor:pointer;
+}
 #dilyara-form button:disabled{opacity:.5}
-@media(max-width:480px){#dilyara-widget{right:12px;bottom:12px}#dilyara-panel{width:calc(100vw - 24px);height:65vh;max-height:520px}}
+@media(max-width:480px){
+  #dilyara-widget{right:12px;bottom:12px}
+  #dilyara-panel{width:calc(100vw - 24px);height:65vh;max-height:520px}
+}
 </style>
 
 <div id="dilyara-widget">
   <div id="dilyara-panel" aria-label="Чат с консультантом">
-    <div id="dilyara-head">
-      <div><strong>Диляра</strong><br><small>Онлайн-консультант ТатСтройДом</small></div>
+   <div id="dilyara-head">
+      <img src="images/dilyara-consultant.png" alt="Диляра">
+      <div><strong>Диляра</strong><br><small>● На связи · ТатСтройДом</small></div>
       <button type="button" id="dilyara-close" aria-label="Закрыть">×</button>
     </div>
     <div id="dilyara-messages">
@@ -4099,7 +4156,10 @@ window.tsdSendRequest=async function(form,payload){
       <button type="submit">➤</button>
     </form>
   </div>
-  <button type="button" id="dilyara-open">💬 Задать вопрос</button>
+ <button type="button" id="dilyara-open">
+  <img src="images/dilyara-consultant.png" alt="">
+  <span>Диляра · Онлайн-консультант</span>
+</button>
 </div>
 
 <script>
