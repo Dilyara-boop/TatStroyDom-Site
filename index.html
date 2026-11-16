@@ -4066,5 +4066,110 @@ window.tsdSendRequest=async function(form,payload){
  });
 })();
 </script>
+
+<style>
+#dilyara-widget{position:fixed;right:20px;bottom:20px;z-index:99999;font-family:Arial,sans-serif;color:#263746}
+#dilyara-open{border:0;border-radius:50px;background:#168fc0;color:#fff;padding:15px 21px;font-size:15px;font-weight:600;box-shadow:0 4px 18px #0003;cursor:pointer}
+#dilyara-panel{position:absolute;right:0;bottom:65px;width:340px;max-width:calc(100vw - 32px);height:440px;max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 5px 28px #0003;display:none;overflow:hidden;border:1px solid #dce8ee}
+#dilyara-panel.open{display:flex;flex-direction:column}
+#dilyara-head{background:#168fc0;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
+#dilyara-head button{background:none;border:0;color:#fff;font-size:23px;cursor:pointer}
+#dilyara-messages{padding:14px;overflow-y:auto;flex:1;background:#f7fafc}
+.dilyara-msg{padding:10px 12px;margin:0 0 10px;border-radius:12px;max-width:88%;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.dilyara-bot{background:#e8f3f8;margin-right:auto}
+.dilyara-user{background:#d9effa;margin-left:auto}
+#dilyara-form{display:flex;gap:7px;padding:10px;border-top:1px solid #e4edf1}
+#dilyara-input{min-width:0;flex:1;border:1px solid #cbd9df;border-radius:20px;padding:10px 13px;font-size:14px}
+#dilyara-form button{border:0;border-radius:20px;background:#168fc0;color:white;padding:0 16px;cursor:pointer}
+#dilyara-form button:disabled{opacity:.5}
+@media(max-width:480px){#dilyara-widget{right:12px;bottom:12px}#dilyara-panel{width:calc(100vw - 24px);height:65vh;max-height:520px}}
+</style>
+
+<div id="dilyara-widget">
+  <div id="dilyara-panel" aria-label="Чат с консультантом">
+    <div id="dilyara-head">
+      <div><strong>Диляра</strong><br><small>Онлайн-консультант ТатСтройДом</small></div>
+      <button type="button" id="dilyara-close" aria-label="Закрыть">×</button>
+    </div>
+    <div id="dilyara-messages">
+      <div class="dilyara-msg dilyara-bot">Здравствуйте! Я Диляра, онлайн-консультант магазина ТатСтройДом. Чем я могу вам помочь?</div>
+    </div>
+    <form id="dilyara-form">
+      <input id="dilyara-input" type="text" placeholder="Напишите ваш вопрос..." autocomplete="off" required>
+      <button type="submit">➤</button>
+    </form>
+  </div>
+  <button type="button" id="dilyara-open">💬 Задать вопрос</button>
+</div>
+
+<script>
+(()=>{
+  const API='https://functions.yandexcloud.net/d4e54iuf21dkalrkhdu3';
+  const panel=document.getElementById('dilyara-panel');
+  const open=document.getElementById('dilyara-open');
+  const close=document.getElementById('dilyara-close');
+  const messages=document.getElementById('dilyara-messages');
+  const form=document.getElementById('dilyara-form');
+  const input=document.getElementById('dilyara-input');
+  const send=form.querySelector('button');
+
+  function addMessage(text,type){
+    const item=document.createElement('div');
+    item.className='dilyara-msg '+(type==='user'?'dilyara-user':'dilyara-bot');
+    item.textContent=text;
+    messages.appendChild(item);
+    messages.scrollTop=messages.scrollHeight;
+    return item;
+  }
+
+  open.addEventListener('click',()=>{
+    panel.classList.add('open');
+    open.style.display='none';
+    input.focus();
+  });
+
+  close.addEventListener('click',()=>{
+    panel.classList.remove('open');
+    open.style.display='block';
+  });
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const question=input.value.trim();
+    if(!question)return;
+
+    addMessage(question,'user');
+    input.value='';
+    input.disabled=true;
+    send.disabled=true;
+    const waiting=addMessage('Секунду, готовлю ответ...','bot');
+
+    try{
+      const response=await fetch(API,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:question,mode:'simple'})
+      });
+
+      if(!response.ok)throw new Error('HTTP '+response.status);
+
+      let data=await response.json();
+      if(data.body&&typeof data.body==='string'){
+        try{data=JSON.parse(data.body)}catch(e){}
+      }
+
+      const answer=data.answer||data.message||'Не удалось получить ответ. Попробуйте ещё раз.';
+      waiting.textContent=answer;
+    }catch(error){
+      waiting.textContent='Не удалось связаться с консультантом. Попробуйте немного позже или позвоните нам.';
+      console.error('Диляра:',error);
+    }finally{
+      input.disabled=false;
+      send.disabled=false;
+      input.focus();
+    }
+  });
+})();
+</script>
 </body>
 </html>
